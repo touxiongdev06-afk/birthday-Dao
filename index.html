@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love Dao 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans Lao', sans-serif;
+  background: radial-gradient(circle at top, #fff6f9, #ffe6f0 60%, #ffd8e8);
+  color: #8f4365;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart, .sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.heart {
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: .75;
+}
+
+.sparkle {
+  font-size: 14px;
+  animation: sparkleFade .8s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% { transform: translate(-50%, -50%) scale(.5); opacity: 1; }
+  100% { transform: translate(-50%, -120%) scale(1.4); opacity: 0; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  20% { opacity: .85; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #ffffffd9;
+  color: #d6558a;
+  font-size: 13px;
+  box-shadow: 0 6px 20px #df7fa533;
+  backdrop-filter: blur(6px);
+}
+
+.page {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 70px);
+  padding: 64px 20px 40px;
+  flex: 1;
+}
+
+.page.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pageFade .65s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ໜ້າລັອກລະຫັດ ===== */
+.lock-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 34px 22px 28px;
+  background: linear-gradient(160deg, #fffffff0, #fff4f8ed);
+  border: 2px solid #fff;
+  border-radius: 32px;
+  box-shadow: 0 18px 50px #df7fa53d;
+  text-align: center;
+}
+
+.lock-card.shake {
+  animation: shake .4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+.lock-icon {
+  font-size: 46px;
+  margin-bottom: 8px;
+}
+
+.lock-card h2 {
+  color: #e4528d;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.lock-hint {
+  font-size: 13px;
+  color: #a4647f;
+  margin-bottom: 18px;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #f08ab3;
+  background: #fff;
+  transition: background .18s, transform .18s;
+}
+
+.pin-dot.filled {
+  background: #e64d8a;
+  border-color: #e64d8a;
+  transform: scale(1.12);
+}
+
+.lock-error {
+  min-height: 22px;
+  font-size: 13px;
+  color: #d9386a;
+  margin-bottom: 12px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.key-btn {
+  height: 54px;
+  border-radius: 18px;
+  background: #fff;
+  color: #9e4369;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: 0 5px 14px #e59ab82e;
+  border: 1px solid #ffe0ec;
+  transition: transform .12s, background .15s;
+}
+
+.key-btn:hover {
+  background: #fff0f6;
+}
+
+.key-btn:active {
+  transform: scale(.93);
+}
+
+.key-btn.action {
+  font-size: 15px;
+  color: #d6558a;
+  background: #ffeaf3;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.hero-card {
+  width: 100%;
+  max-width: 540px;
+  padding: 36px 22px;
+  background: linear-gradient(160deg, #ffffffea, #fff4f8eb);
+  border: 2px solid #fff;
+  border-radius: 32px;
+  box-shadow: 0 18px 50px #df7fa538;
+  text-align: center;
+}
+
+.small-title {
+  color: #d66c98;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.hero-card h1 {
+  color: #e4528d;
+  font-size: clamp(32px, 7.5vw, 50px);
+  margin: 6px 0;
+  line-height: 1.2;
+}
+
+.hero-card p {
+  line-height: 1.9;
+  color: #9e5877;
+}
+
+/* ===== ສາກກາຕູນສອງຄົນເປົ່າເຄັກ ===== */
+.scene-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 14px auto 12px;
+  padding: 10px 8px 4px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff8fb, #ffeaf3);
+  border: 1.5px solid #ffd5e6;
+}
+
+.scene-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.kid-left, .kid-right {
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+.kid-left { transform-origin: 78px 135px; }
+.kid-right { transform-origin: 302px 135px; }
+
+.scene-wrap.blowing .kid-left {
+  transform: translateX(10px) rotate(7deg);
+}
+
+.scene-wrap.blowing .kid-right {
+  transform: translateX(-10px) rotate(-7deg);
+}
+
+.cheek {
+  transition: transform .3s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scene-wrap.blowing .cheek {
+  transform: scale(1.45);
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flicker .8s ease-in-out infinite alternate;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+@keyframes flicker {
+  from { transform: scaleY(1) rotate(-3deg); }
+  to { transform: scaleY(1.12) rotate(3deg); }
+}
+
+.scene-wrap.blowing .flame {
+  animation: blowOut .5s ease forwards;
+}
+
+@keyframes blowOut {
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+  45% { transform: scale(.8, 1.35) rotate(18deg); opacity: .9; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.wind-left, .wind-right {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene-wrap.blowing .wind-left {
+  animation: windPushRight .85s ease-out forwards;
+}
+
+.scene-wrap.blowing .wind-right {
+  animation: windPushLeft .85s ease-out forwards;
+}
+
+@keyframes windPushRight {
+  0% { opacity: 0; transform: translateX(-6px) scale(.6); }
+  30% { opacity: 1; transform: translateX(8px) scale(1); }
+  100% { opacity: 0; transform: translateX(42px) scale(1.25); }
+}
+
+@keyframes windPushLeft {
+  0% { opacity: 0; transform: translateX(6px) scale(.6); }
+  30% { opacity: 1; transform: translateX(-8px) scale(1); }
+  100% { opacity: 0; transform: translateX(-42px) scale(1.25); }
+}
+
+.smoke {
+  opacity: 0;
+}
+
+.scene-wrap.blown .smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0; transform: translateY(0) scale(.6); }
+  25% { opacity: .7; }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.3); }
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.main-btn {
+  padding: 13px 26px;
+  background: linear-gradient(45deg, #f379a9, #e64d8a);
+  color: #fff;
+  border-radius: 30px;
+  font-size: 15px;
+  box-shadow: 0 8px 22px #e95c9640;
+  transition: .25s;
+}
+
+.main-btn:hover { transform: translateY(-2px) scale(1.03); }
+
+.back-btn {
+  padding: 13px 22px;
+  background: #fff;
+  color: #d66c98;
+  border: 1.5px solid #f2a7c4;
+  border-radius: 30px;
+  font-size: 15px;
+  transition: .25s;
+}
+
+.back-btn:hover { background: #ffe7f1; }
+
+.section-title {
+  font-size: 29px;
+  color: #e4528d;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 14px;
+  color: #a4647f;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.envelope {
+  max-width: 340px;
+  margin: 18px auto 10px;
+  padding: 22px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffdbe9, #fff6f9);
+  border: 2px solid #fff;
+  box-shadow: 0 10px 28px #e495b544;
+  transition: transform .35s;
+}
+
+.envelope.opened {
+  transform: scale(.96);
+  opacity: .75;
+}
+
+.letter {
+  background: #fff;
+  padding: 30px 24px;
+  border-radius: 24px;
+  max-width: 650px;
+  margin: 22px auto;
+  box-shadow: 0 10px 35px #e9a1bc4d;
+  line-height: 2.15;
+  display: none;
+  text-align: left;
+  border: 1.5px solid #ffe3ee;
+}
+
+.letter.show {
+  display: block;
+  animation: pageFade .7s ease;
+}
+
+.letter h3 {
+  color: #e4528d;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.letter p {
+  margin-bottom: 16px;
+  min-height: 1.5em;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 700px;
+  margin: 24px auto;
+}
+
+.photo-card {
+  position: relative;
+  background: #fff;
+  padding: 10px 10px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #e8a2bd44;
+  transform: rotate(-2deg);
+  transition: .3s;
+}
+
+.photo-card:nth-child(even) { transform: rotate(2deg); }
+.photo-card:hover { transform: rotate(0) scale(1.03); }
+
+.delete-photo-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffffe6;
+  color: #d9437e;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 3px 10px #8f2d5633;
+  z-index: 2;
+  transition: transform .2s, background .2s;
+}
+
+.delete-photo-btn:hover {
+  background: #ffe0ec;
+  transform: scale(1.08);
+}
+
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.photo-card p {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #bd648a;
+}
+
+.upload-box {
+  margin: 22px auto;
+  padding: 20px;
+  border: 2px dashed #ed91b4;
+  border-radius: 20px;
+  max-width: 600px;
+  background: #ffffffb3;
+}
+
+.upload-box input {
+  max-width: 100%;
+  margin-top: 10px;
+}
+
+.final {
+  background: linear-gradient(145deg, #ffd8e8, #fff5f8);
+  border: 2px solid #fff;
+  border-radius: 32px;
+  padding: 42px 22px;
+  box-shadow: 0 14px 40px #e9a1bc3d;
+  user-select: none;
+}
+
+.final h2 {
+  color: #e4528d;
+  font-size: 26px;
+}
+
+.final p {
+  line-height: 2;
+  margin: 14px 0;
+}
+
+.love-counter {
+  font-size: 15px;
+  font-weight: 600;
+  color: #d94d87;
+  margin-top: 10px;
+}
+
+.secret-note {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px dashed #f08ab3;
+  color: #b44775;
+  font-size: 14px;
+  animation: pageFade .5s ease;
+}
+
+.secret-note.show { display: block; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: #361626ee;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: 20px;
+  gap: 14px;
+}
+
+.lightbox.show { display: flex; }
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 72vh;
+  border-radius: 16px;
+}
+
+.lightbox-caption {
+  color: #ffe8f1;
+  font-size: 15px;
+  text-align: center;
+  max-width: 520px;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  color: #fff;
+  font-size: 36px;
+  background: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #c5829f;
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 500px) {
+  .gallery { gap: 10px; }
+  .section-title { font-size: 25px; }
+  .hero-card { padding: 30px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 ເປີດເພງຄລໍ</button>
+<div class="bg-hearts" id="bgHearts"></div>
+
+<!-- PAGE 0: LOCK SCREEN -->
+<section class="page active" id="page0">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-icon">🔒</div>
+    <h2>ປ້ອນລະຫັດຜ່ານ</h2>
+    <p class="lock-hint">ໃສ່ລະຫັດ 7 ຕົວເພື່ອເປີດຂອງຂວັນໃຫ້ Dao 💗</p>
+
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+
+    <div class="lock-error" id="lockError"></div>
+
+    <div class="keypad">
+      <button class="key-btn" type="button" onclick="pressDigit('1')">1</button>
+      <button class="key-btn" type="button" onclick="pressDigit('2')">2</button>
+      <button class="key-btn" type="button" onclick="pressDigit('3')">3</button>
+      <button class="key-btn" type="button" onclick="pressDigit('4')">4</button>
+      <button class="key-btn" type="button" onclick="pressDigit('5')">5</button>
+      <button class="key-btn" type="button" onclick="pressDigit('6')">6</button>
+      <button class="key-btn" type="button" onclick="pressDigit('7')">7</button>
+      <button class="key-btn" type="button" onclick="pressDigit('8')">8</button>
+      <button class="key-btn" type="button" onclick="pressDigit('9')">9</button>
+      <button class="key-btn action" type="button" onclick="clearPin()">ລ້າງ</button>
+      <button class="key-btn" type="button" onclick="pressDigit('0')">0</button>
+      <button class="key-btn action" type="button" onclick="deleteDigit()">⌫</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page" id="page1">
+  <div class="hero-card">
+    <div class="small-title">ວັນພິເສດສຳລັບຄົນພິເສດ</div>
+
+    <h1>Happy Birthday<br>My love Dao 💗</h1>
+
+    <div class="scene-wrap" id="sceneWrap">
+      <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg" aria-label="Cartoon couple blowing birthday cake">
+        <rect x="20" y="162" width="340" height="10" rx="5" fill="#f7c6da"/>
+
+        <g class="kid-left">
+          <rect x="50" y="113" width="56" height="50" rx="19" fill="#232026"/>
+          <path d="M64 114 Q78 134 92 114" fill="none" stroke="#f3eef4" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="71" y1="127" x2="71" y2="147" stroke="#f3eef4" stroke-width="2" stroke-linecap="round"/>
+          <line x1="85" y1="127" x2="85" y2="147" stroke="#f3eef4" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="78" cy="84" r="29" fill="#ffe2ce"/>
+          <path d="M47 84 Q45 50 78 46 Q111 49 109 84 Q104 68 96 63 Q92 78 85 73 Q80 62 78 58 Q75 64 70 74 Q62 67 57 77 Q51 74 47 84 Z" fill="#3a251f"/>
+          <path d="M55 68 Q62 56 76 55 Q92 54 102 68" fill="none" stroke="#593b32" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="88" cy="83" r="3.6" fill="#3a231c"/>
+          <circle cx="89.2" cy="81.6" r="1.2" fill="#fff"/>
+          <circle class="cheek" cx="92" cy="95" r="5" fill="#ff9eb5" opacity=".75"/>
+          <circle cx="100" cy="94" r="3" fill="#d96b82"/>
+        </g>
+
+        <g class="kid-right">
+          <path d="M270 76 Q260 105 268 134 Q262 152 275 162 L332 162 Q343 146 336 126 Q346 102 334 74 Z" fill="#5c3a30"/>
+          <path d="M277 104 Q269 124 277 148" fill="none" stroke="#754c40" stroke-width="3" stroke-linecap="round"/>
+          <path d="M327 104 Q335 126 326 150" fill="none" stroke="#754c40" stroke-width="3" stroke-linecap="round"/>
+          <rect x="276" y="114" width="52" height="48" rx="18" fill="#ff9ebb"/>
+          <circle cx="302" cy="126" r="5" fill="#fff" opacity=".8"/>
+          <circle cx="302" cy="84" r="29" fill="#ffe2ce"/>
+          <path d="M272 82 Q274 47 302 46 Q330 47 332 82 Q324 68 319 77 Q313 65 307 78 Q302 65 296 78 Q290 66 284 78 Q278 70 272 82 Z" fill="#5c3a30"/>
+          <path d="M280 58 Q302 49 324 59" fill="none" stroke="#7c5246" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M316 53 L334 43 L335 64 Z" fill="#ff669d"/>
+          <path d="M316 53 L299 44 L300 63 Z" fill="#ff669d"/>
+          <circle cx="316" cy="53" r="4.5" fill="#ffe8f1"/>
+          <circle cx="292" cy="83" r="3.6" fill="#3a231c"/>
+          <circle cx="290.8" cy="81.6" r="1.2" fill="#fff"/>
+          <circle class="cheek" cx="288" cy="95" r="5" fill="#ff9eb5" opacity=".75"/>
+          <circle cx="280" cy="94" r="3" fill="#d96b82"/>
+        </g>
+
+        <g class="wind-left" stroke="#8ecae6" stroke-width="2.6" stroke-linecap="round" fill="none">
+          <path d="M112 88 Q128 84 142 88"/>
+          <path d="M115 95 Q132 99 148 93"/>
+        </g>
+        <g class="wind-right" stroke="#ff85b3" stroke-width="2.6" stroke-linecap="round" fill="none">
+          <path d="M268 88 Q252 84 238 88"/>
+          <path d="M265 95 Q248 99 232 93"/>
+        </g>
+
+        <g transform="translate(148, 86)">
+          <ellipse cx="42" cy="76" rx="46" ry="7" fill="#fff" stroke="#f3c1d4" stroke-width="2"/>
+          <rect x="6" y="42" width="72" height="33" rx="8" fill="#ffd6e5"/>
+          <path d="M6 48 Q6 36 16 36 L68 36 Q78 36 78 48 Q72 56 64 48 Q56 58 48 48 Q40 58 32 48 Q24 58 16 48 Q10 55 6 48 Z" fill="#fff"/>
+          <rect x="16" y="18" width="52" height="24" rx="7" fill="#ffabc7"/>
+          <path d="M16 24 Q16 14 25 14 L59 14 Q68 14 68 24 Q60 32 52 24 Q42 32 34 24 Q24 32 16 24 Z" fill="#fff"/>
+          <rect x="27" y="-2" width="6" height="17" rx="2" fill="#8ecae6"/>
+          <rect x="39" y="-6" width="6" height="21" rx="2" fill="#ffe066"/>
+          <rect x="51" y="-2" width="6" height="17" rx="2" fill="#ff9ebb"/>
+          <g class="flame">
+            <path d="M30 -16 Q35 -8 30 -3 Q25 -8 30 -16 Z" fill="#ff9f1c"/>
+            <path d="M42 -21 Q47 -12 42 -7 Q37 -12 42 -21 Z" fill="#ff9f1c"/>
+            <path d="M54 -16 Q59 -8 54 -3 Q49 -8 54 -16 Z" fill="#ff9f1c"/>
+          </g>
+          <g class="smoke" stroke="#b5a6b0" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M30 -6 Q26 -14 31 -21"/>
+            <path d="M42 -10 Q46 -18 41 -26"/>
+            <path d="M54 -6 Q50 -14 55 -21"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <p id="candleStatus">
+      ອະທິຖານໃນໃຈ ແລ້ວກົດເປົ່າທຽນນຳກັນ 💕
+    </p>
+
+    <div class="btn-group">
+      <button class="main-btn" id="blowBtn" onclick="blowCandle()">ເປົ່າທຽນ 🕯️</button>
+      <button class="back-btn" onclick="goToPage(2)">ໄປໜ້າຈົດໝາຍ 💌</button>
+    </div>
+
+    <p style="margin-top:20px;font-size:13px">
+      ສ້າງດ້ວຍຄວາມຈິງໃຈ ເພື່ອ ທີ່ຮັກ Dao 🌷
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 2: LOVE LETTER -->
+<section class="page" id="page2">
+  <div class="container">
+    <h2 class="section-title">💌 ຈົດໝາຍຈາກໃຈ</h2>
+    <p class="description">ມີບາງສິ່ງທີ່ຂ້ອຍຢາກບອກເຈົ້າ...</p>
+
+    <div class="envelope" id="envelope">
+      <div style="font-size:44px">💌</div>
+      <p style="font-size:13px;margin-top:6px;">ຊອງຈົດໝາຍສຳລັບ Dao</p>
+    </div>
+
+    <button class="main-btn" onclick="openLetter()">ເປີດອ່ານຈົດໝາຍ 💗</button>
+
+    <div class="letter" id="letter">
+      <h3>ເຖິງ ທີ່ຮັກ Dao ຄົນພິເສດ ❤️</h3>
+      <p data-text="ສຸກສັນວັນເກີດນະ ທີ່ຮັກ Dao ຄົນພິເສດຂອງຂ້ອຍ 🎂💗"></p>
+      <p data-text="ໃນວັນພິເສດຂອງເຈົ້າປີນີ້ ຂ້ອຍຂໍໃຫ້ເຈົ້າພົບເຈີແຕ່ສິ່ງດີໆ ມີຄວາມສຸກໃນທຸກໆມື້ ມີຮອຍຍິ້ມທີ່ສົດໃສ ແລະ ຂໍໃຫ້ທຸກຄວາມຝັນທີ່ເຈົ້າຕັ້ງໃຈໄວ້ ຄ່ອຍໆກາຍເປັນຄວາມຈິງ."></p>
+      <p data-text="ຂໍໃຫ້ເຈົ້າເຂັ້ມແຂງໃນວັນທີ່ເມື່ອຍລ້າ ມີກຳລັງໃຈໃນວັນທີ່ທໍ້ ແລະ ມີຄົນຄອຍເຂົ້າໃຈໃນທຸກຊ່ວງເວລາ."></p>
+      <p data-text="ຂອບໃຈທີ່ເຂົ້າມາເປັນສ່ວນໜຶ່ງໃນຊີວິດຂ້ອຍ. ຂ້ອຍອາດບໍ່ແມ່ນຄົນທີ່ສົມບູນແບບ ແຕ່ຂ້ອຍຢາກເປັນຄົນທີ່ຄອຍຢູ່ຂ້າງໆ ຄອຍໃຫ້ກຳລັງໃຈ ແລະ ເຕີບໂຕໄປນຳເຈົ້າ."></p>
+      <p data-text="ຂໍໃຫ້ວັນເກີດປີນີ້ເປັນອີກໜຶ່ງຄວາມຊົງຈຳທີ່ງົດງາມ. ຂໍໃຫ້ຮອຍຍິ້ມຂອງເຈົ້າຢູ່ກັບເຈົ້າໄປດົນໆ."></p>
+      <p data-text="ຮັກ ແລະ ຫວັງດີກັບເຈົ້າສະເໝີ ❤️🌷"></p>
+      <h3>ຈາກຄົນທີ່ຫວັງດີກັບ Dao 💗</h3>
+    </div>
+
+    <div class="btn-group">
+      <button class="back-btn" onclick="goToPage(1)">⬅ ກັບຄືນ</button>
+      <button class="main-btn" onclick="goToPage(3)">ຕໍ່ໄປ 📸</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: PHOTO ALBUM -->
+<section class="page" id="page3">
+  <div class="container">
+    <h2 class="section-title">📸 ອັລບັ້ມຄວາມຊົງຈຳຂອງເຈົ້າ</h2>
+    <p class="description">
+      ຄລິກທີ່ຮູບເພື່ອເບິ່ງແຄັບຊັນລັບຫຼັງຮູບ 💕
+    </p>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class="upload-box">
+      <h3>🌸 ເພີ່ມຮູບພາບຂອງເຈົ້າ</h3>
+      <p style="font-size:13px;">ຮູບທີ່ເລືອກຈະຖືກເກັບໄວ້ໃນເຄື່ອງນີ້ (ບໍ່ຫາຍງ່າຍຕອນຣີເຟຣດ)</p>
+      <input type="file" id="photoInput" accept="image/*" multiple>
+    </div>
+
+    <div class="btn-group">
+      <button class="back-btn" onclick="goToPage(2)">⬅ ກັບຄືນ</button>
+      <button class="main-btn" onclick="goToPage(4)">ຕໍ່ໄປສຸດທ້າຍ 💖</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: FINAL -->
+<section class="page" id="page4">
+  <div class="container">
+    <div class="final" id="finalCard" onclick="handleFinalTripleTap()">
+      <div style="font-size:55px">💗🌷💗</div>
+      <h2>ສຸກສັນວັນເກີດອີກຄັ້ງນະ Dao!</h2>
+      <p>
+        ຂໍໃຫ້ຊີວິດຂອງເຈົ້າເຕັມໄປດ້ວຍຄວາມສຸກ ຄວາມຮັກ ແລະ ຄວາມຊົງຈຳທີ່ງົດງາມ.<br>
+        ເຈົ້າເປັນຄົນພິເສດສຳລັບຂ້ອຍ ❤️
+      </p>
+
+      <div class="btn-group" onclick="event.stopPropagation()">
+        <button class="back-btn" onclick="goToPage(3)">⬅ ກັບຄືນ</button>
+        <button class="main-btn" onclick="celebrate()">ຂ້ອຍມີຄວາມຮັກໄຫ້ເຈົ້າ💖</button>
+      </div>
+
+      <div class="love-counter" id="loveCounter">ສົ່ງຫົວໃຈແລ້ວ: 0 ດວງ</div>
+      <p id="finalMessage"></p>
+      <p style="font-size:12px;opacity:.75;">(ລອງກົດທີ່ກ່ອງນີ້ 3 ເທື່ອຕິດກັນເບິ່ງ 👀)</p>
+
+      <div class="secret-note" id="secretNote">
+        🎁 ຂໍ້ຄວາມລັບ: ວັນເກີດປີນີ້ ຢ່າລືມເລືອກຮ້ານຂອງຫວານ ຫຼື ຄາເຟ່ທີ່ Dao ມັກໄວ້ເດີ້!
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  ສ້າງດ້ວຍ ❤️ ເພື່ອ Dao<br>
+  Happy Birthday 2026 🎂
+</footer>
+
+<!-- IMAGE VIEW -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="close" aria-label="Close">×</button>
+  <img id="largeImage" src="" alt="Our memory">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+const PASSCODE = "2212008";
+const STORAGE_KEY = "dao_birthday_photos_v1";
+let enteredPin = "";
+let isUnlocked = false;
+
+// ===== LOCK SCREEN =====
+function updatePinDots() {
+  const dots = document.querySelectorAll("#pinDots .pin-dot");
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle("filled", idx < enteredPin.length);
+  });
+}
+
+function pressDigit(digit) {
+  if (isUnlocked || enteredPin.length >= PASSCODE.length) return;
+  enteredPin += digit;
+  document.getElementById("lockError").textContent = "";
+  updatePinDots();
+
+  if (enteredPin.length === PASSCODE.length) {
+    checkPasscode();
+  }
+}
+
+function deleteDigit() {
+  if (isUnlocked || !enteredPin.length) return;
+  enteredPin = enteredPin.slice(0, -1);
+  document.getElementById("lockError").textContent = "";
+  updatePinDots();
+}
+
+function clearPin() {
+  if (isUnlocked) return;
+  enteredPin = "";
+  document.getElementById("lockError").textContent = "";
+  updatePinDots();
+}
+
+function checkPasscode() {
+  const card = document.getElementById("lockCard");
+  const err = document.getElementById("lockError");
+
+  if (enteredPin === PASSCODE) {
+    isUnlocked = true;
+    err.style.color = "#d94d87";
+    err.textContent = "ລະຫັດຖືກຕ້ອງແລ້ວ! ຍິນດີຕ້ອນຮັບ 💗";
+    celebrateHearts(30);
+    setTimeout(() => goToPage(1), 500);
+  } else {
+    err.style.color = "#d9386a";
+    err.textContent = "ລະຫັດບໍ່ຖືກ ລອງໃໝ່ອີກຄັ້ງເດີ້ 💗";
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+    setTimeout(() => {
+      enteredPin = "";
+      updatePinDots();
+    }, 350);
+  }
+}
+
+// ຮອງຮັບການກົດຈາກຄີບອດ
+document.addEventListener("keydown", (e) => {
+  if (isUnlocked) return;
+  if (e.key >= "0" && e.key <= "9") {
+    pressDigit(e.key);
+  } else if (e.key === "Backspace") {
+    deleteDigit();
+  } else if (e.key === "Escape") {
+    clearPin();
+  }
+});
+
+const DEFAULT_PHOTOS = [
+  {
+    src: "https://placehold.co/400x400/ffe0ec/d46b98?text=Our+Memory+1",
+    secret: "ມື້ນັ້ນເຈົ້າຫົວງາມທີ່ສຸດ ✨",
+    caption: "ຄວາມຊົງຈຳທຳອິດ 💗"
+  },
+  {
+    src: "https://placehold.co/400x400/ffe0ec/d46b98?text=Our+Memory+2",
+    secret: "ຢາກກິນເຂົ້າ ແລະ ຊານຳກັນອີກ 🧋",
+    caption: "ວັນທີ່ງົດງາມ 🌷"
+  },
+  {
+    src: "https://placehold.co/400x400/ffe0ec/d46b98?text=Our+Memory+3",
+    secret: "ຂອບໃຈທີ່ເຮັດໃຫ້ມື້ທຳມະດາພິເສດຂຶ້ນ 🥰",
+    caption: "ຊ່ວງເວລາແຫ່ງຄວາມສຸກ 🥰"
+  },
+  {
+    src: "https://placehold.co/400x400/ffe0ec/d46b98?text=Our+Memory+4",
+    secret: "ຫວັງວ່າປີໜ້າເຮົາຈະມີຮູບໃໝ່ຕື່ມອີກ ❤️",
+    caption: "ຄວາມຊົງຈຳຂອງເຮົາ ❤️"
+  }
+];
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["💗","💕","💖","🌸","❤️"][Math.floor(Math.random() * 5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 24) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 11000);
+}
+setInterval(createHeart, 700);
+
+// Sparkle cursor trail
+let lastSparkle = 0;
+document.addEventListener("pointermove", (e) => {
+  const now = Date.now();
+  if (now - lastSparkle < 90) return;
+  lastSparkle = now;
+  const sp = document.createElement("div");
+  sp.className = "sparkle";
+  sp.textContent = ["✨","💗","🌸"][Math.floor(Math.random() * 3)];
+  sp.style.left = e.clientX + "px";
+  sp.style.top = e.clientY + "px";
+  document.body.appendChild(sp);
+  setTimeout(() => sp.remove(), 800);
+});
+
+// Soft Web Audio music box
+let audioCtx = null;
+let musicTimer = null;
+let musicPlaying = false;
+const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+let noteIdx = 0;
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+  if (!musicPlaying) {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    musicPlaying = true;
+    btn.textContent = "⏸ ປິດເພງຄລໍ";
+    musicTimer = setInterval(() => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = notes[noteIdx % notes.length];
+      noteIdx++;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.95);
+    }, 520);
+  } else {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = "🎵 ເປີດເພງຄລໍ";
+  }
+}
+
+// Page navigation
+function goToPage(pageNumber) {
+  if (!isUnlocked && pageNumber !== 0) return;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById("page" + pageNumber);
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+// Blow candle with two cartoon characters
+let blowing = false;
+function blowCandle() {
+  if (blowing) return;
+  blowing = true;
+
+  const scene = document.getElementById("sceneWrap");
+  const status = document.getElementById("candleStatus");
+  const btn = document.getElementById("blowBtn");
+
+  scene.classList.add("blowing");
+  btn.textContent = "ຟູ່~~ 💨";
+
+  setTimeout(() => {
+    scene.classList.add("blown");
+    status.textContent = "ທຽນດັບແລ້ວ! ຂໍໃຫ້ຄຳອະທິຖານເປັນຈິງ ✨";
+    celebrateHearts(40);
+  }, 450);
+
+  setTimeout(() => {
+    goToPage(2);
+    setTimeout(() => {
+      scene.classList.remove("blowing", "blown");
+      btn.textContent = "ເປົ່າທຽນ 🕯️";
+      status.textContent = "ອະທິຖານໃນໃຈ ແລ້ວກົດເປົ່າທຽນນຳກັນ 💕";
+      blowing = false;
+    }, 400);
+  }, 1500);
+}
+
+// Typewriter letter
+let typingStarted = false;
+function openLetter() {
+  const letter = document.getElementById("letter");
+  const env = document.getElementById("envelope");
+  letter.classList.add("show");
+  env.classList.add("opened");
+  celebrateHearts(18);
+
+  if (typingStarted) return;
+  typingStarted = true;
+
+  const paras = Array.from(letter.querySelectorAll("p[data-text]"));
+  let pIndex = 0;
+
+  function typeNextParagraph() {
+    if (pIndex >= paras.length) return;
+    const p = paras[pIndex];
+    const fullText = p.getAttribute("data-text");
+    let i = 0;
+    p.textContent = "";
+
+    const timer = setInterval(() => {
+      p.textContent += fullText[i];
+      i++;
+      if (i >= fullText.length) {
+        clearInterval(timer);
+        pIndex++;
+        setTimeout(typeNextParagraph, 240);
+      }
+    }, 28);
+  }
+  typeNextParagraph();
+}
+
+// Album storage + delete
+function getSavedCustomPhotos() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveCustomPhotos(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch (_) {}
+}
+
+function appendPhotoCard(item, customIndex = null) {
+  const card = document.createElement("div");
+  card.className = "photo-card";
+  if (customIndex !== null) {
+    card.dataset.customIndex = customIndex;
+  }
+
+  const delBtn = document.createElement("button");
+  delBtn.className = "delete-photo-btn";
+  delBtn.type = "button";
+  delBtn.setAttribute("aria-label", "ລົບຮູບ");
+  delBtn.title = "ລົບຮູບ";
+  delBtn.textContent = "×";
+
+  const img = document.createElement("img");
+  img.src = item.src;
+  img.alt = item.caption || "Our memory";
+  img.dataset.secret = item.secret || "💗";
+
+  const p = document.createElement("p");
+  p.textContent = item.caption || "ຄວາມຊົງຈຳຂອງເຮົາ 💗";
+
+  card.appendChild(delBtn);
+  card.appendChild(img);
+  card.appendChild(p);
+  document.getElementById("gallery").appendChild(card);
+}
+
+function renderGallery() {
+  const gallery = document.getElementById("gallery");
+  gallery.innerHTML = "";
+
+  DEFAULT_PHOTOS.forEach(item => appendPhotoCard(item, null));
+
+  const customPhotos = getSavedCustomPhotos();
+  customPhotos.forEach((item, idx) => appendPhotoCard(item, idx));
+}
+
+const photoInput = document.getElementById("photoInput");
+photoInput.addEventListener("change", function(event) {
+  const files = Array.from(event.target.files);
+  files.forEach(file => {
+    if (!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const newItem = {
+        src: e.target.result,
+        secret: "ຮູບໃໝ່ທີ່ເພີ່ມເຂົ້າໃນອັລບັ້ມຂອງ Dao 🌷",
+        caption: "ຄວາມຊົງຈຳຂອງເຮົາ 💗"
+      };
+      const current = getSavedCustomPhotos();
+      if (current.length < 8) {
+        current.push(newItem);
+        saveCustomPhotos(current);
+      }
+      renderGallery();
+    };
+    reader.readAsDataURL(file);
+  });
+  photoInput.value = "";
+});
+
+// Delete or open lightbox
+document.getElementById("gallery").addEventListener("click", function(e) {
+  const delBtn = e.target.closest(".delete-photo-btn");
+  if (delBtn) {
+    const card = delBtn.closest(".photo-card");
+    if (!card) return;
+    if (!confirm("ຕ້ອງການລົບຮູບນີ້ອອກບໍ?")) return;
+
+    const customIndex = card.dataset.customIndex;
+    if (customIndex !== undefined) {
+      const current = getSavedCustomPhotos();
+      current.splice(Number(customIndex), 1);
+      saveCustomPhotos(current);
+      renderGallery();
+    } else {
+      card.remove();
+    }
+    return;
+  }
+
+  if (e.target.tagName === "IMG") {
+    document.getElementById("largeImage").src = e.target.src;
+    document.getElementById("lightboxCaption").textContent = e.target.dataset.secret || "💗";
+    document.getElementById("lightbox").classList.add("show");
+  }
+});
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("show");
+}
+
+// Celebration & random sweet wishes
+let loveCount = 0;
+const sweetWishes = [
+  "ຂໍໃຫ້ ທີ່ຮັກ ຍິ້ມງາມແບບນີ້ທຸກມື້ເລີຍ 💗🥰",
+  "ສົ່ງກອດອຸ່ນໆ ແລະ ກຳລັງໃຈເຕັມກະເປົາໃຫ້ ທີ່ຮັກ 🌷",
+  "ບໍ່ວ່າປີໃດ ຂ້ອຍກໍຫວັງດີກັບ ທີ່ຮັກ ສະເໝີ ✨",
+  "ວັນເກີດປີນີ້ ຂໍໃຫ້ມີແຕ່ຄົນຮັກ ແລະ ໂຊກດີເຂົ້າມາ 💖"
+];
+
+function celebrateHearts(amount) {
+  const symbols = ["💗","💕","❤️","🌸","💖","✨"];
+  for (let i = 0; i < amount; i++) {
+    const item = document.createElement("div");
+    item.className = "heart";
+    item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (20 + Math.random() * 24) + "px";
+    item.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), 7000);
+  }
+}
+
+function celebrate() {
+  loveCount += 10;
+  celebrateHearts(45);
+  document.getElementById("loveCounter").textContent = `ສົ່ງຫົວໃຈແລ້ວ: ${loveCount} ດວງ`;
+  document.getElementById("finalMessage").textContent =
+    sweetWishes[Math.floor(Math.random() * sweetWishes.length)];
+}
+
+let tapTimes = [];
+function handleFinalTripleTap() {
+  const now = Date.now();
+  tapTimes = tapTimes.filter(t => now - t < 900);
+  tapTimes.push(now);
+  if (tapTimes.length >= 3) {
+    document.getElementById("secretNote").classList.add("show");
+    celebrateHearts(30);
+    tapTimes = [];
+  }
+}
+
+renderGallery();
+</script>
+
+</body>
+</html>
